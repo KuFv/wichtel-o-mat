@@ -502,8 +502,13 @@
       function loadPayload(data, isDemo) {
         document.title = data.round + " — Wichteln";
         document.getElementById("hat-round").textContent = data.round;
-        document.getElementById("hat-greeting").textContent =
-          "Hallo " + data.giver + "! Bereit, für " + data.round + " zu ziehen?";
+        const greetingEl = document.getElementById("hat-greeting");
+        greetingEl.textContent = "";
+        greetingEl.appendChild(document.createTextNode("Hallo " + data.giver + "!"));
+        greetingEl.appendChild(document.createElement("br"));
+        greetingEl.appendChild(
+          document.createTextNode("Bereit, einen Namen für " + data.round + " zu ziehen?")
+        );
 
         document.getElementById("rev-round").textContent = data.round;
         document.getElementById("rev-giver").textContent = data.giver;
